@@ -1,0 +1,54 @@
+<Window x:Class="QuickReply.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="QuickReply — Gerenciador de templates" Height="600" Width="860"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFF9F9F9">
+    <DockPanel Margin="12">
+        <TextBlock DockPanel.Dock="Top" Text="⚡ QuickReply — seus templates de resposta rápida"
+                   FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Pesquisar:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox x:Name="TxtBusca" Width="220" Margin="0,0,12,0" TextChanged="AtualizarLista"/>
+            <TextBlock Text="Operação:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox x:Name="CmbFiltro" Width="120" Margin="0,0,12,0" SelectionChanged="AtualizarLista">
+                <ComboBoxItem Content="Todas"/>
+                <ComboBoxItem Content="Aptiv"/>
+                <ComboBoxItem Content="Brasilseg"/>
+                <ComboBoxItem Content="Geral"/>
+            </ComboBox>
+            <TextBlock Text="Mostrar no popup:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox x:Name="CmbOperacaoAtual" Width="120" SelectionChanged="OperacaoAtual_Changed">
+                <ComboBoxItem Content="Todas"/>
+                <ComboBoxItem Content="Aptiv"/>
+                <ComboBoxItem Content="Brasilseg"/>
+            </ComboBox>
+        </StackPanel>
+
+        <TextBlock x:Name="TxtConflitos" DockPanel.Dock="Bottom" Foreground="#FFC00000" Margin="0,6,0,0" TextWrapping="Wrap"/>
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,6,0,0">
+            <Button Content="Novo" Width="80" Margin="0,0,6,0" Click="Novo_Click"/>
+            <Button Content="Editar" Width="80" Margin="0,0,6,0" Click="Editar_Click"/>
+            <Button Content="Duplicar" Width="80" Margin="0,0,6,0" Click="Duplicar_Click"/>
+            <Button Content="Excluir" Width="80" Margin="0,0,16,0" Click="Excluir_Click"/>
+            <Button Content="Importar..." Width="90" Margin="0,0,6,0" Click="Importar_Click"/>
+            <Button Content="Exportar..." Width="90" Margin="0,0,16,0" Click="Exportar_Click"/>
+            <TextBlock x:Name="TxtAtalho" VerticalAlignment="Center" Foreground="#FF555555"/>
+        </StackPanel>
+
+        <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" MouseDoubleClick="Editar_Click"
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="200"/>
+                <DataGridTextColumn Header="Operação" Binding="{Binding Operacao}" Width="80"/>
+                <DataGridTextColumn Header="Atalho" Binding="{Binding Atalho}" Width="100"/>
+                <DataGridTextColumn Header="Categoria" Binding="{Binding Categoria}" Width="110"/>
+                <DataGridTextColumn Header="Palavras-chave" Binding="{Binding PalavrasChave}" Width="160"/>
+                <DataGridTextColumn Header="Conteúdo" Binding="{Binding Conteudo}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

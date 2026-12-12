@@ -1,0 +1,15 @@
+# Build
+dist/
+**/bin/
+**/obj/
+
+# Config local do app
+debug.log
+
+# SO/IDE
+Thumbs.db
+.DS_Store
+.vs/
+.idea/
+*.exe
+*.pdb
