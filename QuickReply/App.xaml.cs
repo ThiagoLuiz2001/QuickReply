@@ -159,6 +159,8 @@ public partial class App : Application
     private void VerificarAtalhoNoCampo()
     {
         if (PopupAberto || IsShuttingDown) return;
+        // Nunca substitui texto dentro das janelas do próprio app (ex.: campo de atalho no editor de templates).
+        if (JanelaPropria(Interop.GetForegroundWindow())) return;
         var campo = TextFieldDetector.Detect();
         if (!campo.IsTextField) return;
         _lastField = campo;
@@ -249,19 +251,27 @@ public partial class App : Application
         // Re-detecta na hora: abre se estiver num campo de texto (não depende do estado do botão).
         var campo = TextFieldDetector.Detect();
         TextFieldDetector.Log?.Invoke($"[Ctrl] fabVisivel={_fab?.IsVisible} IsTextField={campo.IsTextField} -> {(campo.IsTextField ? "ABRINDO" : "ignorado")}");
-        if (campo.IsTextField) Dispatcher.BeginInvoke(AbrirSugestoes);
+        if (campo.IsTextField && !JanelaPropria(Interop.GetForegroundWindow())) Dispatcher.BeginInvoke(AbrirSugestoes);
     }
 
     private void DetectarCampoEAtualizarFab()
     {
         if (PopupAberto || IsShuttingDown) return;
         _lastField = TextFieldDetector.Detect();
-        var hwndFg = Interop.GetForegroundWindow();
-        bool janelaPropria = hwndFg == _fabHandle() || Windows.OfType<MainWindow>().Any(w => w.IsVisible && new WindowInteropHelper(w).Handle == hwndFg);
+        bool janelaPropria = JanelaPropria(Interop.GetForegroundWindow());
         if (_lastField.IsTextField && !janelaPropria)
             _fab?.ShowAt(_lastField);
         else
             _fab?.HideFab();
+    }
+
+    /// <summary>Verdadeiro se a janela em foco pertence ao próprio QuickReply (gerenciador, editor, popup, botão ⚡).
+    /// Nessas janelas nunca mostramos o ⚡, não abrimos o popup e não expandimos atalhos.</summary>
+    private bool JanelaPropria(IntPtr hwnd)
+    {
+        if (hwnd == IntPtr.Zero) return false;
+        if (hwnd == _fabHandle()) return true;
+        return Windows.OfType<Window>().Any(w => w.IsVisible && new WindowInteropHelper(w).Handle == hwnd);
     }
 
     private IntPtr _fabHandle() => _fab != null ? new WindowInteropHelper(_fab).Handle : IntPtr.Zero;
@@ -274,6 +284,19 @@ public partial class App : Application
                 _settings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(SettingsFile)) ?? new AppSettings();
         }
         catch { _settings = new AppSettings(); }
+
+        // Sanitiza operações: remove vazias, reservadas e duplicadas; garante lista não vazia.
+        _settings.Operacoes = (_settings.Operacoes ?? new List<string>())
+            .Where(o => !string.IsNullOrWhiteSpace(o) && o.Trim() != "Todas" && o.Trim() != "Geral")
+            .Select(o => o.Trim())
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        if (_settings.Operacoes.Count == 0)
+            _settings.Operacoes = new List<string> { "Aptiv", "Brasilseg" };
+
+        // Se a operação atual foi excluída, volta para "Todas".
+        if (_settings.OperacaoAtual != "Todas" && !_settings.Operacoes.Contains(_settings.OperacaoAtual))
+            _settings.OperacaoAtual = "Todas";
     }
 
     public void SaveSettings()

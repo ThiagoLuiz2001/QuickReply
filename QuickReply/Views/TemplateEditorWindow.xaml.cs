@@ -13,6 +13,12 @@ public partial class TemplateEditorWindow : Window
     {
         InitializeComponent();
         _idExistente = existente?.Id;
+
+        // Operações cadastradas + "Geral" (reservada, sempre no fim).
+        foreach (var op in ((App)Application.Current).Settings.Operacoes)
+            CmbOperacao.Items.Add(op);
+        CmbOperacao.Items.Add("Geral");
+
         if (existente != null)
         {
             Title = "Editar template";
@@ -21,16 +27,13 @@ public partial class TemplateEditorWindow : Window
             TxtPalavras.Text = existente.PalavrasChave;
             TxtAtalho.Text = existente.Atalho;
             TxtConteudo.Text = existente.Conteudo;
-            CmbOperacao.SelectedIndex = existente.Operacao switch
-            {
-                "Aptiv" => 0,
-                "Brasilseg" => 1,
-                _ => 2,
-            };
+            var idx = CmbOperacao.Items.IndexOf(existente.Operacao);
+            CmbOperacao.SelectedIndex = idx >= 0 ? idx : CmbOperacao.Items.Count - 1; // fallback: Geral
         }
         else
         {
             Title = "Novo template";
+            CmbOperacao.SelectedIndex = CmbOperacao.Items.Count - 1; // padrão: Geral
         }
     }
 
@@ -42,7 +45,7 @@ public partial class TemplateEditorWindow : Window
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
-        var operacao = (CmbOperacao.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Geral";
+        var operacao = CmbOperacao.SelectedItem as string ?? "Geral";
         var atalho = TxtAtalho.Text.Trim();
         // Conflito: mesmo atalho em templates que aparecem juntos (mesma operação ou Geral involved).
         if (((App)Application.Current).Templates.ConflictExists(atalho, operacao, _idExistente))

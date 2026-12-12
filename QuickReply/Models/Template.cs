@@ -22,6 +22,10 @@ public class AppSettings
     /// <summary>Atalho global para abrir o popup, ex.: "Ctrl+Shift+Space".</summary>
     public string Hotkey { get; set; } = "Ctrl+Shift+Space";
 
-    /// <summary>Filtro de operação aplicado no popup: "Todas", "Aptiv" ou "Brasilseg".</summary>
+    /// <summary>Filtro de operação aplicado no popup: "Todas" ou uma das operações cadastradas.</summary>
     public string OperacaoAtual { get; set; } = "Todas";
+
+    /// <summary>Operações cadastradas pelo usuário (editáveis no gerenciador).
+    /// "Geral" é reservada e sempre entra junto com a operação filtrada; "Todas" mostra tudo.</summary>
+    public List<string> Operacoes { get; set; } = new() { "Aptiv", "Brasilseg" };
 }

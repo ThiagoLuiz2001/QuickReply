@@ -23,11 +23,7 @@
         <TextBox x:Name="TxtNome" Grid.Row="0" Grid.Column="1" Margin="0,4"/>
 
         <TextBlock Grid.Row="1" Grid.Column="0" Text="Operação:" VerticalAlignment="Center"/>
-        <ComboBox x:Name="CmbOperacao" Grid.Row="1" Grid.Column="1" Margin="0,4" SelectedIndex="2">
-            <ComboBoxItem Content="Aptiv"/>
-            <ComboBoxItem Content="Brasilseg"/>
-            <ComboBoxItem Content="Geral"/>
-        </ComboBox>
+        <ComboBox x:Name="CmbOperacao" Grid.Row="1" Grid.Column="1" Margin="0,4"/>
 
         <TextBlock Grid.Row="2" Grid.Column="0" Text="Categoria:" VerticalAlignment="Center"/>
         <TextBox x:Name="TxtCategoria" Grid.Row="2" Grid.Column="1" Margin="0,4"/>

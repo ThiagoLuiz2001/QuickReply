@@ -1,0 +1,32 @@
+<Window x:Class="QuickReply.Views.OperacoesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gerenciar operações" Height="400" Width="440"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFF9F9F9">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" TextWrapping="Wrap" Margin="0,0,0,8"
+                   Text="Operações cadastradas. Cada template pertence a uma operação; a operação reservada &quot;Geral&quot; sempre aparece junto. Para renomear, selecione na lista e digite o novo nome no campo abaixo."/>
+
+        <ListBox x:Name="LstOperacoes" Grid.Row="1" Margin="0,0,0,8"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBox x:Name="TxtNome" Width="220" Margin="0,0,6,0"
+                     ToolTip="Nome da nova operação (ou novo nome ao renomear)"/>
+            <Button Content="Adicionar" Width="90" Click="Adicionar_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Renomear" Width="90" Margin="0,0,6,0" Click="Renomear_Click"/>
+            <Button Content="Excluir" Width="90" Margin="0,0,6,0" Click="Excluir_Click"/>
+            <Button Content="Fechar" Width="90" IsCancel="True" Click="Fechar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

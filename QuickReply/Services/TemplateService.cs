@@ -76,11 +76,11 @@ public class TemplateService
         return copy;
     }
 
-    /// <summary>Filtra por operação atual (Geral sempre entra) e por texto de pesquisa.</summary>
+    /// <summary>Filtra por operação atual ("Todas" não filtra; "Geral" sempre entra junto) e por texto de pesquisa.</summary>
     public IEnumerable<Template> Query(string operacaoAtual, string? search)
     {
         IEnumerable<Template> q = _templates;
-        if (operacaoAtual is "Aptiv" or "Brasilseg")
+        if (!string.IsNullOrWhiteSpace(operacaoAtual) && operacaoAtual != "Todas")
             q = q.Where(t => t.Operacao == operacaoAtual || t.Operacao == "Geral");
         if (!string.IsNullOrWhiteSpace(search))
         {
@@ -169,6 +169,22 @@ public class TemplateService
             .GroupBy(t => NormalizeAtalho(t.Atalho))
             .Where(g => g.Count() > 1 && g.Any(t => t.Operacao == "Geral") || g.Count() > 1 && g.Select(t => t.Operacao).Distinct().Count() == 1)
             .Select(g => $"{g.Key} → {string.Join(", ", g.Select(t => t.Nome))}");
+    }
+
+    /// <summary>Renomeia uma operação em todos os templates que a usam.</summary>
+    public void RenameOperacao(string antigo, string novo)
+    {
+        foreach (var t in _templates)
+            if (t.Operacao == antigo) t.Operacao = novo;
+        Save();
+    }
+
+    /// <summary>Remove uma operação; os templates dela passam para "Geral" (valem para todas).</summary>
+    public void RemoveOperacao(string nome)
+    {
+        foreach (var t in _templates)
+            if (t.Operacao == nome) t.Operacao = "Geral";
+        Save();
     }
 
     public void Export(string path)

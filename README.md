@@ -40,11 +40,17 @@ na bandeja do sistema) e pode iniciar automaticamente com o Windows.
 - **Navegação por teclado na popup**: `↑/↓` escolhe, `→` insere, `Esc` fecha.
   O `Enter` fica livre para o app (enviar mensagem / quebra de linha).
 - **Gerenciador de templates**: criar, editar, duplicar, excluir, pesquisar, filtrar por
-  operação (**Aptiv / Brasilseg / Geral**), importar/exportar JSON.
+  operação, importar/exportar JSON.
+- **Operações totalmente editáveis**: pelo botão **Operações...** dá para criar, renomear
+  ou excluir operações (renomear atualiza os templates existentes; excluir manda eles para
+  **Geral**, que vale para todas). **Todas** mostra tudo no popup.
 - **Atalhos com detecção de conflito**: o mesmo atalho não pode ser usado duas vezes na
   mesma operação (o gerenciador avisa em vermelho).
 - **Bandeja do sistema + inicia com o Windows** (chave Run por usuário, sem admin).
   Fechar a janela do gerenciador só esconde o app; "Sair" no tray encerra de vez.
+- **Ignora as próprias janelas**: o ⚡, o popup e os atalhos nunca disparam dentro do
+  QuickReply (gerenciador/editor) — dá para digitar `/ola` no campo de atalho sem que o
+  texto seja substituído.
 
 ## 🧠 Como funciona (arquitetura)
 

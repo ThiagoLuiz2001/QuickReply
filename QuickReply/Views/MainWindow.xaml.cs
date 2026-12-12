@@ -13,18 +13,31 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        CmbFiltro.SelectedIndex = 0;
-        CmbOperacaoAtual.SelectedIndex = App.Settings.OperacaoAtual switch
-        {
-            "Aptiv" => 1,
-            "Brasilseg" => 2,
-            _ => 0,
-        };
+        PreencherCombos();
         AtualizarAtalho();
         AtualizarLista();
     }
 
-    private string FiltroAtual => (CmbFiltro.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Todas";
+    /// <summary>Preenche os combos de filtro com "Todas" + operações cadastradas (+ "Geral" no filtro), preservando a seleção atual.</summary>
+    private void PreencherCombos()
+    {
+        var filtroSel = FiltroAtual;
+        var atualSel = App.Settings.OperacaoAtual;
+
+        CmbFiltro.Items.Clear();
+        CmbFiltro.Items.Add("Todas");
+        foreach (var op in App.Settings.Operacoes) CmbFiltro.Items.Add(op);
+        CmbFiltro.Items.Add("Geral");
+
+        CmbOperacaoAtual.Items.Clear();
+        CmbOperacaoAtual.Items.Add("Todas");
+        foreach (var op in App.Settings.Operacoes) CmbOperacaoAtual.Items.Add(op);
+
+        CmbFiltro.SelectedItem = CmbFiltro.Items.Cast<string>().FirstOrDefault(x => x == filtroSel) ?? "Todas";
+        CmbOperacaoAtual.SelectedItem = CmbOperacaoAtual.Items.Cast<string>().FirstOrDefault(x => x == atualSel) ?? "Todas";
+    }
+
+    private string FiltroAtual => CmbFiltro.SelectedItem as string ?? "Todas";
 
     /// <summary>Fechar a janela só esconde para a bandeja; o app só encerra pelo menu "Sair" do tray.</summary>
     protected override void OnClosing(CancelEventArgs e)
@@ -54,8 +67,16 @@ public partial class MainWindow : Window
     private void OperacaoAtual_Changed(object sender, SelectionChangedEventArgs e)
     {
         if (CmbOperacaoAtual == null) return;
-        App.Settings.OperacaoAtual = (CmbOperacaoAtual.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Todas";
+        App.Settings.OperacaoAtual = CmbOperacaoAtual.SelectedItem as string ?? "Todas";
         App.SaveSettings();
+    }
+
+    private void GerenciarOperacoes_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new OperacoesWindow { Owner = this };
+        dlg.ShowDialog();
+        PreencherCombos();
+        AtualizarLista();
     }
 
     private void AtualizarAtalho() => TxtAtalho.Text = $"Atalho do popup: {App.Settings.Hotkey}";

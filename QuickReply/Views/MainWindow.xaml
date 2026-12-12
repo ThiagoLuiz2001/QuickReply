@@ -12,18 +12,11 @@
             <TextBlock Text="Pesquisar:" VerticalAlignment="Center" Margin="0,0,6,0"/>
             <TextBox x:Name="TxtBusca" Width="220" Margin="0,0,12,0" TextChanged="AtualizarLista"/>
             <TextBlock Text="Operação:" VerticalAlignment="Center" Margin="0,0,6,0"/>
-            <ComboBox x:Name="CmbFiltro" Width="120" Margin="0,0,12,0" SelectionChanged="AtualizarLista">
-                <ComboBoxItem Content="Todas"/>
-                <ComboBoxItem Content="Aptiv"/>
-                <ComboBoxItem Content="Brasilseg"/>
-                <ComboBoxItem Content="Geral"/>
-            </ComboBox>
+            <ComboBox x:Name="CmbFiltro" Width="140" Margin="0,0,8,0" SelectionChanged="AtualizarLista"/>
+            <Button Content="Operações..." Width="95" Margin="0,0,12,0" Click="GerenciarOperacoes_Click"
+                    ToolTip="Criar, renomear ou excluir operações"/>
             <TextBlock Text="Mostrar no popup:" VerticalAlignment="Center" Margin="0,0,6,0"/>
-            <ComboBox x:Name="CmbOperacaoAtual" Width="120" SelectionChanged="OperacaoAtual_Changed">
-                <ComboBoxItem Content="Todas"/>
-                <ComboBoxItem Content="Aptiv"/>
-                <ComboBoxItem Content="Brasilseg"/>
-            </ComboBox>
+            <ComboBox x:Name="CmbOperacaoAtual" Width="140" SelectionChanged="OperacaoAtual_Changed"/>
         </StackPanel>
 
         <TextBlock x:Name="TxtConflitos" DockPanel.Dock="Bottom" Foreground="#FFC00000" Margin="0,6,0,0" TextWrapping="Wrap"/>
