@@ -34,7 +34,7 @@ na bandeja do sistema) e pode iniciar automaticamente com o Windows.
   num campo de texto e some ao clicar fora / trocar de janela.
 - **Sugestões inteligentes locais**: ao abrir a lista (clique no ⚡, **Ctrl** ou
   **Ctrl+Shift+Space**), o app lê o que você já digitou e coloca no topo (⭐) o template
-  whose palavras-chave mais combinam com o texto.
+  sugere qual template deve ser usado com base no que você digitou.
 - **Atalhos personalizados** (ex.: `/resolvido`): ao terminar de digitar o atalho no
   campo, o texto inteiro do template entra no lugar **instantaneamente**.
 - **Navegação por teclado na popup**: `↑/↓` escolhe, `→` insere, `Esc` fecha.
