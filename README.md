@@ -33,8 +33,8 @@ na bandeja do sistema) e pode iniciar automaticamente com o Windows.
 - **Botão flutuante ⚡ automático**: aparece sozinho perto do caret quando você entra
   num campo de texto e some ao clicar fora / trocar de janela.
 - **Sugestões inteligentes locais**: ao abrir a lista (clique no ⚡, **Ctrl** ou
-  **Ctrl+Shift+Space**), o app lê o que você já digitou e coloca no topo (⭐) o template
-  sugere qual template deve ser usado com base no que você digitou.
+  **Ctrl+Shift+Space**), o app lê o que você já digitou e coloca no topo (⭐) sugerindo
+  qual template é mais apropriado.
 - **Atalhos personalizados** (ex.: `/resolvido`): ao terminar de digitar o atalho no
   campo, o texto inteiro do template entra no lugar **instantaneamente**.
 - **Navegação por teclado na popup**: `↑/↓` escolhe, `→` insere, `Esc` fecha.
