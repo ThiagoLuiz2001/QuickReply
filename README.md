@@ -10,6 +10,24 @@ servidores externos.
 
 ---
 
+## 📥 Download — v1.0.0
+
+Baixe o executável na página de [Releases](https://github.com/ThiagoLuiz2001/QuickReply/releases):
+
+| Arquivo | Tamanho aprox. | Quando usar |
+|---|---|---|
+| `QuickReply-autocontido.exe` | ~155 MB | PC **sem** .NET instalado — roda em qualquer Windows 10/11, sem instalar nada |
+| `QuickReply-pequeno.exe` | ~230 KB | PC já com o [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) instalado |
+
+**Instalação**: nenhuma. Basta executar o `.exe` — o app roda em segundo plano (ícone ⚡
+na bandeja do sistema) e pode iniciar automaticamente com o Windows.
+
+### Requisitos
+- Windows 10/11 (64 bits)
+- Versão pequena: [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)
+
+---
+
 ## ✨ Funcionalidades
 
 - **Botão flutuante ⚡ automático**: aparece sozinho perto do caret quando você entra
