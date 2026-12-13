@@ -28,4 +28,7 @@ public class AppSettings
     /// <summary>Operações cadastradas pelo usuário (editáveis no gerenciador).
     /// "Geral" é reservada e sempre entra junto com a operação filtrada; "Todas" mostra tudo.</summary>
     public List<string> Operacoes { get; set; } = new() { "Aptiv", "Brasilseg" };
+
+    /// <summary>Se o app deve iniciar junto com o Windows (chave HKCU\...\Run). Escolhido pelo usuário no menu do tray.</summary>
+    public bool IniciarComWindows { get; set; } = true;
 }

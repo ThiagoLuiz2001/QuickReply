@@ -3,6 +3,11 @@
 Todas as mudanças notáveis do projeto estão documentadas aqui.
 Segue o formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [Não publicado]
+
+### ✨ Adicionado
+- **Opção "Iniciar com o Windows" no menu do tray** (botão direito no ⚡): item com flag ✅ que pode ser marcado/desmarcado pelo usuário. Ao desmarcar, a chave `HKCU\...\Run` é removida na hora; ao marcar, é recriada. A escolha fica salva em `settings.json` e é reaplicada a cada início. Antes o app sempre se registrava automaticamente.
+
 ## [1.0.1] - 2026-12-11
 
 ### 🐛 Corrigido

@@ -46,7 +46,9 @@ na bandeja do sistema) e pode iniciar automaticamente com o Windows.
   **Geral**, que vale para todas). **Todas** mostra tudo no popup.
 - **Atalhos com detecção de conflito**: o mesmo atalho não pode ser usado duas vezes na
   mesma operação (o gerenciador avisa em vermelho).
-- **Bandeja do sistema + inicia com o Windows** (chave Run por usuário, sem admin).
+- **Bandeja do sistema com menu próprio**: botão direito no ⚡ abre "Abrir gerenciador",
+  **"Iniciar com o Windows"** (com flag ✅ — marca/desmarca na hora, ajustando a chave Run
+  por usuário, sem admin) e "Sair".
   Fechar a janela do gerenciador só esconde o app; "Sair" no tray encerra de vez.
 - **Ignora as próprias janelas**: o ⚡, o popup e os atalhos nunca disparam dentro do
   QuickReply (gerenciador/editor) — dá para digitar `/ola` no campo de atalho sem que o

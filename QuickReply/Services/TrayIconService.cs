@@ -12,13 +12,18 @@ public class TrayIconService : IDisposable
 {
     public const uint CmdAbrir = 1001;
     public const uint CmdSair = 1002;
+    public const uint CmdIniciarComWindows = 1003;
 
     private readonly IntPtr _hwnd;
     private IntPtr _hIcon;
     private bool _added;
 
+    /// <summary>Estado atual da opção "Iniciar com o Windows" — reflete a flag no menu (MF_CHECKED).</summary>
+    public bool IniciarComWindowsMarcado { get; set; } = true;
+
     public event Action? AbrirGerenciador;
     public event Action? SairSolicitado;
+    public event Action? IniciarComWindowsSolicitado;
 
     public TrayIconService(IntPtr hwnd) { _hwnd = hwnd; }
 
@@ -53,6 +58,8 @@ public class TrayIconService : IDisposable
     {
         var menu = Interop.CreatePopupMenu();
         Interop.AppendMenuW(menu, Interop.MF_STRING, CmdAbrir, "Abrir gerenciador de templates");
+        var flagIniciar = Interop.MF_STRING | (IniciarComWindowsMarcado ? Interop.MF_CHECKED : 0);
+        Interop.AppendMenuW(menu, flagIniciar, CmdIniciarComWindows, "Iniciar com o Windows");
         Interop.AppendMenuW(menu, Interop.MF_SEPARATOR, 0, "");
         Interop.AppendMenuW(menu, Interop.MF_STRING, CmdSair, "Sair");
         Interop.GetCursorPos(out var p);
@@ -60,14 +67,14 @@ public class TrayIconService : IDisposable
         var cmd = Interop.TrackPopupMenu(menu, Interop.TPM_LEFTALIGN | Interop.TPM_BOTTOMALIGN | Interop.TPM_RETURNCMD | Interop.TPM_NONOTIFY,
             p.X, p.Y, 0, _hwnd, IntPtr.Zero);
         Interop.DestroyMenu(menu);
-        if (cmd == CmdAbrir) AbrirGerenciador?.Invoke();
-        else if (cmd == CmdSair) SairSolicitado?.Invoke();
+        HandleCommand(cmd);
     }
 
     public void HandleCommand(uint cmd)
     {
         if (cmd == CmdAbrir) AbrirGerenciador?.Invoke();
         else if (cmd == CmdSair) SairSolicitado?.Invoke();
+        else if (cmd == CmdIniciarComWindows) IniciarComWindowsSolicitado?.Invoke();
     }
 
     public void Dispose()

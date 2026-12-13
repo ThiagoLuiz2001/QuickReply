@@ -71,6 +71,8 @@ public partial class App : Application
         _tray = new TrayIconService(_messageWindow.Handle);
         _tray.AbrirGerenciador += AbrirGerenciador;
         _tray.SairSolicitado += Sair;
+        _tray.IniciarComWindowsSolicitado += AlternarIniciarComWindows;
+        _tray.IniciarComWindowsMarcado = _settings.IniciarComWindows;
         _tray.Add();
 
         // Botão flutuante "⚡"
@@ -110,12 +112,39 @@ public partial class App : Application
         _verificacao.Tick += (_, _) => DetectarCampoEAtualizarFab();
         _verificacao.Start();
 
-        // Inicia com o Windows (HKCU Run — por usuário, sem precisar de admin).
+        // Aplica a escolha do usuário: inicia com o Windows (HKCU Run — por usuário, sem admin) ou não.
+        AplicarIniciarComWindows(_settings.IniciarComWindows);
+    }
+
+    private const string RunKeyPath = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
+
+    /// <summary>Alterna a opção "Iniciar com o Windows" do menu do tray: salva a escolha e ajusta a chave Run na hora.</summary>
+    private void AlternarIniciarComWindows()
+    {
+        IniciarComWindows = !_settings.IniciarComWindows;
+        _tray!.IniciarComWindowsMarcado = _settings.IniciarComWindows;
+    }
+
+    /// <summary>Estado da opção "Iniciar com o Windows" (menu do tray). Ao mudar, persiste e aplica/remover a chave Run.</summary>
+    public bool IniciarComWindows
+    {
+        get => _settings.IniciarComWindows;
+        set
+        {
+            _settings.IniciarComWindows = value;
+            SaveSettings();
+            AplicarIniciarComWindows(value);
+        }
+    }
+
+    private static void AplicarIniciarComWindows(bool ativo)
+    {
         try
         {
-            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(
-                @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", writable: true);
-            key?.SetValue("QuickReply", $"\"{Environment.ProcessPath}\"");
+            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(RunKeyPath, writable: true);
+            if (key == null) return;
+            if (ativo) key.SetValue("QuickReply", $"\"{Environment.ProcessPath}\"");
+            else key.DeleteValue("QuickReply", throwOnMissingValue: false);
         }
         catch { }
     }
