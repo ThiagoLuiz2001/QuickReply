@@ -3,7 +3,7 @@
 Todas as mudanças notáveis do projeto estão documentadas aqui.
 Segue o formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
-## [Não publicado]
+## [1.0.3] - 2026-12-13
 
 ### ✨ Adicionado
 - **Palavras-chave automáticas**: se o campo de palavras-chave ficar em branco ao salvar o template, o app gera as palavras a partir do próprio conteúdo (frequência, ignorando stopwords do português, mínimo de 4 caracteres, top 8). Se o conteúdo for curto, complementa com o nome. Dá para editar depois normalmente.
