@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using QuickReply.Models;
+using QuickReply.Services;
 
 namespace QuickReply.Views;
 
@@ -47,6 +48,10 @@ public partial class TemplateEditorWindow : Window
         }
         var operacao = CmbOperacao.SelectedItem as string ?? "Geral";
         var atalho = TxtAtalho.Text.Trim();
+        // Palavras-chave em branco? Gera automaticamente a partir do conteúdo (frequência + stopwords).
+        var palavras = TxtPalavras.Text.Trim();
+        if (string.IsNullOrEmpty(palavras))
+            palavras = TemplateService.GerarPalavrasChave(TxtConteudo.Text, TxtNome.Text.Trim());
         // Conflito: mesmo atalho em templates que aparecem juntos (mesma operação ou Geral involved).
         if (((App)Application.Current).Templates.ConflictExists(atalho, operacao, _idExistente))
         {
@@ -59,7 +64,7 @@ public partial class TemplateEditorWindow : Window
             Nome = TxtNome.Text.Trim(),
             Conteudo = TxtConteudo.Text,
             Categoria = TxtCategoria.Text.Trim(),
-            PalavrasChave = TxtPalavras.Text.Trim(),
+            PalavrasChave = palavras,
             Atalho = atalho,
             Operacao = operacao,
         };

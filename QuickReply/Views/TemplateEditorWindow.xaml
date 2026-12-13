@@ -29,7 +29,8 @@
         <TextBox x:Name="TxtCategoria" Grid.Row="2" Grid.Column="1" Margin="0,4"/>
 
         <TextBlock Grid.Row="3" Grid.Column="0" Text="Palavras-chave:" VerticalAlignment="Center"/>
-        <TextBox x:Name="TxtPalavras" Grid.Row="3" Grid.Column="1" Margin="0,4"/>
+        <TextBox x:Name="TxtPalavras" Grid.Row="3" Grid.Column="1" Margin="0,4"
+                 ToolTip="Ex.: atendimento, protocolo — deixe em branco para gerar automaticamente a partir do conteúdo"/>
 
         <TextBlock Grid.Row="4" Grid.Column="0" Text="Atalho (opcional):" VerticalAlignment="Center"/>
         <TextBox x:Name="TxtAtalho" Grid.Row="4" Grid.Column="1" Margin="0,4" ToolTip="Ex.: /resolvido — deixe vazio se não quiser atalho"/>

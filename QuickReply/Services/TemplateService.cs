@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using QuickReply.Models;
 
 namespace QuickReply.Services;
@@ -131,6 +132,44 @@ public class TemplateService
     }
 
     public static string NormalizeAtalho(string? a) => a?.Trim().ToLowerInvariant() ?? string.Empty;
+
+    /// <summary>Stopwords comuns do português — ignoradas na geração automática de palavras-chave.</summary>
+    private static readonly HashSet<string> StopwordsPt = new(StringComparer.Ordinal)
+    {
+        "o","a","os","as","um","uma","uns","umas","de","da","do","das","dos","em","no","na","nos","nas",
+        "por","para","com","sem","sob","sobre","entre","ate","desde","que","se","como","quando","onde",
+        "porque","pois","mas","ou","e","nem","ja","ainda","tambem","nao","voce","seu","sua","seus","suas",
+        "ele","ela","eles","elas","eu","me","te","lhe","lhes","este","esta","estes","estas","esse","essa",
+        "esses","essas","aquele","aquela","aqueles","aquilas","aquilo","isto","isso","aqui","ai","ali","la",
+        "muito","muita","muitos","muitas","mais","menos","pouco","pouca","poucos","poucas","toda","todo",
+        "todas","todos","outro","outra","outros","outras","cada","qual","quais","ser","foi","era","tem",
+        "alem","assim","entao","logo","apos","antes","depois","ate","so","sendo","estava","estao",
+        "favor","pode","podemos","podem","vamos",
+    };
+
+    /// <summary>Gera palavras-chave automaticamente a partir do conteúdo do template (frequência, ignorando stopwords).
+    /// Usado quando o campo de palavras-chave fica em branco no editor. Se o conteúdo tiver poucas palavras, complementa com o nome.</summary>
+    public static string GerarPalavrasChave(string conteudo, string? nome = null)
+    {
+        var freq = new Dictionary<string, int>();
+        void Contar(string? texto)
+        {
+            if (string.IsNullOrWhiteSpace(texto)) return;
+            foreach (Match m in Regex.Matches(texto.ToLowerInvariant(), @"[\p{L}\p{N}]+"))
+            {
+                var w = m.Value;
+                if (w.Length < 4 || StopwordsPt.Contains(w)) continue;
+                freq[w] = freq.TryGetValue(w, out var c) ? c + 1 : 1;
+            }
+        }
+        Contar(conteudo);
+        if (freq.Count < 3) Contar(nome); // conteúdo curto: tenta complementar com o nome do template
+        return string.Join(", ", freq
+            .OrderByDescending(kv => kv.Value)
+            .ThenBy(kv => kv.Key, StringComparer.Ordinal)
+            .Take(8)
+            .Select(kv => kv.Key));
+    }
 
     /// <summary>Se o texto digitado termina com um atalho cadastrado (na operação atual + Geral), retorna o template. Pega o atalho mais longo.</summary>
     public Template? FindShortcutMatch(string operacaoAtual, string textoDigitado)
